@@ -1,0 +1,18 @@
+name: create-release-tag
+on:
+  push:
+    branches: [robot-tag]
+permissions:
+  contents: write
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a v1.0.0 -m "First release of Student Management"
+          git push origin v1.0.0
