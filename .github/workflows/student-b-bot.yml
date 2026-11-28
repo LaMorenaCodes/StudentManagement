@@ -1,0 +1,24 @@
+name: student-b-bot
+on:
+  push:
+    branches: [robot-setup]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  open-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c feature/contact-section
+          sed -i 's|</body>|  <h2>Contact</h2>\n  <p>Email: contact@example.com</p>\n</body>|' index.html
+          git commit -am "Add contact section"
+          git push -u origin feature/contact-section
+          gh pr create --base main --head feature/contact-section --title "Add contact section" --body "Adds a contact section to index.html. This automated PR plays the Student B role, because the TP is being done solo."
