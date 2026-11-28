@@ -1,0 +1,19 @@
+name: student-b-fix
+on:
+  push:
+    branches: [robot-fix]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/contact-section
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          sed -i 's|Email: contact@example.com|Email: <a href="mailto:contact@example.com">contact@example.com</a>|' index.html
+          git commit -am "Make contact email a mailto link"
+          git push origin feature/contact-section
